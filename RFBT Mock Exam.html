@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14243a">
+<title>Philippine CPALE Law Mock Exam — 100 Questions</title>
+<style>
+:root{--ink:#172337;--muted:#66758a;--line:#dce3ec;--paper:#fff;--bg:#f2f5f9;--blue:#2457a7;--blue2:#eaf1ff;--green:#147a50;--red:#b33b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:#14243a;color:white;padding:18px 20px}header .wrap,main{max-width:900px;margin:auto}
+h1{font-size:clamp(20px,4vw,28px);margin:0 0 4px}header p{margin:0;color:#d4dfef;font-size:14px}
+main{padding:18px 14px 42px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 4px 18px #1723370a}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:var(--blue2);color:var(--blue)}
+.progress{height:9px;background:#e8edf4;border-radius:99px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:var(--blue);transition:width .2s}
+.small{color:var(--muted);font-size:13px}.question{font-size:19px;font-weight:700;line-height:1.4;margin:15px 0}
+.choice{display:flex;align-items:flex-start;gap:11px;width:100%;padding:13px 14px;margin:9px 0;border:1.5px solid var(--line);border-radius:12px;background:white;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.choice .letter{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#eef2f7;font-weight:800;font-size:13px}
+.choice.selected{border-color:var(--blue);background:var(--blue2)}.choice.selected .letter{background:var(--blue);color:white}
+.choice:focus-visible,button:focus-visible{outline:3px solid #8db6ff;outline-offset:2px}
+.actions{display:flex;gap:9px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+button.action{border:0;border-radius:10px;padding:11px 16px;font:600 14px system-ui;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#edf1f6;color:var(--ink)}button:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:12px}
+.jump{border:1px solid var(--line);border-radius:8px;background:white;padding:7px 0;font-size:12px;cursor:pointer;color:var(--ink)}
+.jump.done{background:#e5f4ed;border-color:#a9d8c2;color:#126340}.jump.current{outline:2px solid var(--blue);outline-offset:1px}
+.result{display:none}.result h2{margin-top:0}.score{font-size:34px;font-weight:800}
+.review{border-top:1px solid var(--line);padding:14px 0}.correct{color:var(--green);font-weight:700}.wrong{color:var(--red);font-weight:700}
+.review .rquestion{font-weight:700}.review p{margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+/* In-page confirmation dialog (replaces browser confirm(), which Chrome can silently suppress) */
+.modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:#0f1a2b99}
+.modal[hidden]{display:none}
+.modal-box{background:var(--paper);border-radius:16px;max-width:460px;width:100%;padding:20px;box-shadow:0 12px 40px #0f1a2b55}
+.modal-box h3{margin:0 0 8px;font-size:18px}.modal-box p{margin:0}
+.modal-box .actions{justify-content:flex-end}
+.notice{background:#fdecec;border:1px solid #f0b7b7;color:#7d1f1f;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+.notice[hidden]{display:none}
+/* Mobile-first layout for iPhone and iPad */
+button{ -webkit-appearance:none; appearance:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+button.action,.choice,.jump{min-height:48px; touch-action:manipulation}
+.choice{align-items:center;line-height:1.4}
+.choice .letter{flex:0 0 32px;height:32px}
+#start{min-height:56px;min-width:180px;font-size:17px;padding:15px 22px}
+@media(max-width:700px){header{padding:16px 14px}main{padding:12px 10px 28px}.panel{padding:14px;border-radius:14px}.question{font-size:18px;line-height:1.45}.choice{padding:14px 12px;margin:10px 0;font-size:16px}.actions{gap:10px}.actions button.action{flex:1 1 42%;min-height:50px;font-size:15px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.jump{min-height:42px;font-size:14px;padding:8px 0}.topline{align-items:flex-start}}
+@media(min-width:701px) and (max-width:1024px){main{max-width:850px}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:500px){header{padding:8px 14px}main{padding-top:8px}.panel{padding:12px}.question{margin:10px 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{header,.topline .pill,.progress,.grid,.actions,.modal,.notice{display:none!important}body{background:white}.panel{box-shadow:none;border:0}.result{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Philippine CPALE Law Mock Exam</h1><p>100 multiple-choice questions · 7 subject areas · answer key and explanations revealed after submission</p></div></header>
+<main>
+<noscript><div class="notice">This interactive exam requires JavaScript. Open this HTML file directly in Safari or Chrome; an in-app file preview may not run the exam scripts.</div></noscript>
+<div id="notice" class="notice" role="alert" hidden></div>
+<section id="intro" class="panel">
+ <div class="topline"><span class="pill">100 QUESTIONS</span><span class="small">Standalone practice exam</span></div>
+ <h2>Instructions</h2>
+ <ul>
+  <li>Select one answer (A–D) for each question.</li>
+  <li>Use Previous / Next or the question grid to navigate.</li>
+  <li>Your answers are saved automatically in this browser on this device.</li>
+  <li>You may leave and return later using the same browser, provided browser data is not cleared.</li>
+  <li>You may submit at any time, even if some questions are unanswered.</li>
+  <li>Your score, correct answers, and explanations appear only after you submit.</li>
+ </ul>
+ <p class="small">This is a practice resource, not an official examination. Review current statutes and authoritative materials where needed.</p>
+ <p class="small"><strong>iPhone/iPad:</strong> Open this page in Safari or another full web browser. The Files app preview may display the page but block the Start button.</p>
+ <button class="action" id="start" type="button">Start exam</button>
+</section>
+<section id="exam" style="display:none">
+ <div class="panel">
+  <div class="topline"><span class="pill" id="topic">Subject</span><span class="small" id="counter">Question 1 of 100</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="question" id="question"></div>
+  <div id="choices"></div>
+  <div class="actions">
+   <button class="action secondary" id="prev" type="button">Previous</button>
+   <button class="action" id="next" type="button">Next</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="topline"><strong>Question navigator</strong><span class="small" id="answered">0 of 100 answered</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="actions"><button class="action secondary" id="reset" type="button">Clear all answers</button><button class="action" id="submit" type="button">Submit exam</button></div>
+  <p class="small">You may submit at any time. Unanswered questions are scored as incorrect. Submitting ends the attempt and reveals the answer key and explanations.</p>
+ </div>
+</section>
+<section id="result" class="panel result">
+ <div class="topline"><span class="pill">EXAM SUBMITTED</span><span class="small">Answer review</span></div>
+ <h2>Your result</h2><div class="score" id="score"></div><p id="summary"></p>
+ <div class="actions"><button class="action secondary" id="reviewToggle" type="button">Hide explanations</button><button class="action" id="retake" type="button">Retake exam</button></div>
+ <div id="reviews"></div>
+</section>
+<footer>Progress is stored locally in this browser. Do not use a shared/public computer if you want to keep your answers private.</footer>
+</main>
+
+<div id="dialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogMsg" hidden>
+ <div class="modal-box">
+  <h3 id="dialogTitle">Please confirm</h3>
+  <p id="dialogMsg"></p>
+  <div class="actions">
+   <button class="action secondary" id="dialogCancel" type="button">Cancel</button>
+   <button class="action" id="dialogOk" type="button">OK</button>
+  </div>
+ </div>
+</div>
+
+<script>
+function showNotice(msg){var n=document.getElementById('notice');if(!n)return;n.textContent=msg;n.hidden=false;window.scrollTo(0,0)}
+window.addEventListener('error',function(e){showNotice('Script error: '+(e.message||'unknown error'))});
+</script>
+
+<script>
+const QUESTIONS = [
+{"topic": "Law on Obligations", "q": "A debtor must deliver a specific car. Before delay and without the debtor’s fault, the car is destroyed by an earthquake. What is the general effect?", "opts": ["The debtor remains liable because the object is determinate.", "The obligation is extinguished by loss due to a fortuitous event.", "The debtor must deliver an equivalent car.", "The creditor may automatically recover double the price."], "a": 1, "exp": "Civil Code Art. 1262 generally extinguishes an obligation to deliver a determinate thing when it is lost without the debtor’s fault and before delay, subject to exceptions."},
+{"topic": "Law on Obligations", "q": "A debt is due on December 1. The creditor demands payment on November 15. Is the debtor in delay?", "opts": ["Yes, demand alone creates delay.", "Yes, because the obligation already exists.", "No, because the obligation is not yet due.", "Yes, if the creditor suffered damage."], "a": 2, "exp": "Delay generally requires that the obligation be due and demandable. A demand does not ordinarily accelerate an agreed maturity date."},
+{"topic": "Law on Obligations", "q": "A debtor promises to deliver 100 sacks of rice. The debtor’s own warehouse stock is destroyed by fire. Is the obligation extinguished?", "opts": ["Yes, because the goods were destroyed.", "Yes, if the debtor was not negligent.", "No; a generic obligation is generally not extinguished by loss of particular goods.", "Yes, unless the creditor objects."], "a": 2, "exp": "Genus nunquam perit: loss of particular goods does not extinguish a generic obligation; equivalent goods may be obtained."},
+{"topic": "Law on Obligations", "q": "A owes B ₱100,000. B owes A ₱80,000. Both debts are due, liquidated, demandable, and neither is subject to retention or controversy. What happens?", "opts": ["Both debts are extinguished entirely.", "Legal compensation extinguishes both debts up to ₱80,000.", "No compensation occurs without a court order.", "Only B’s debt is extinguished."], "a": 1, "exp": "Under Arts. 1278–1279, legal compensation operates by law when all requisites concur, extinguishing debts to the concurrent amount."},
+{"topic": "Law on Obligations", "q": "A owes B a specific horse, but B unjustifiably refuses proper tender of delivery. What is B’s position?", "opts": ["Mora solvendi", "Mora accipiendi", "Compensatio morae", "Novation"], "a": 1, "exp": "Unjustified refusal to accept proper performance places the creditor in mora accipiendi."},
+{"topic": "Law on Obligations", "q": "A third person pays a debtor’s obligation without the debtor’s knowledge or against the debtor’s will. What may the third person recover from the debtor?", "opts": ["Always the entire amount paid.", "Only insofar as the payment benefited the debtor.", "Nothing in every case.", "Double the amount paid."], "a": 1, "exp": "Under Art. 1236, recovery is limited to the extent the debtor benefited when payment is made without the debtor’s knowledge or against the debtor’s will."},
+{"topic": "Law on Obligations", "q": "In an alternative obligation, the debtor has the right to choose the prestation. When does the choice generally become effective?", "opts": ["When privately decided by the debtor.", "Upon communication of the choice to the creditor.", "Only upon court approval.", "Only after partial performance."], "a": 1, "exp": "Under Art. 1201, the choice produces legal effects upon communication to the creditor."},
+{"topic": "Law on Obligations", "q": "A promises to pay B ₱100,000 if A passes the bar examination. This is an obligation subject to:", "opts": ["A suspensive condition.", "A resolutory condition.", "A pure period.", "A penal clause."], "a": 0, "exp": "Passing the bar is an uncertain future event; fulfillment suspends the acquisition or demandability of the right."},
+{"topic": "Law on Obligations", "q": "A debt is payable on a fixed future date. Unless the contract or circumstances indicate otherwise, for whose benefit is the period presumed established?", "opts": ["Creditor alone", "Debtor alone", "Both debtor and creditor", "The court"], "a": 2, "exp": "Art. 1196 presumes the period established for the benefit of both creditor and debtor, unless otherwise stated."},
+{"topic": "Law on Obligations", "q": "An obligor voluntarily prevents fulfillment of a condition on which the obligation depends. What does the law provide?", "opts": ["The condition is deemed fulfilled.", "The condition is automatically void.", "The obligation is extinguished.", "The contract becomes unenforceable."], "a": 0, "exp": "Under Art. 1186, a condition is deemed fulfilled when the obligor voluntarily prevents its fulfillment."},
+{"topic": "Law on Obligations", "q": "A penal clause is agreed upon for nonperformance. What is the general effect of the penalty?", "opts": ["It is always added to actual damages.", "It generally substitutes for damages and interest, subject to exceptions.", "It extinguishes the principal obligation immediately.", "It is always void."], "a": 1, "exp": "Under Art. 1226, the penalty generally substitutes for damages and interest, except where otherwise stipulated or in specified cases such as fraud or refusal to pay."},
+{"topic": "Law on Obligations", "q": "A creditor accepts a new debtor and expressly releases the original debtor. This may constitute:", "opts": ["Novation by substitution of debtor", "Compensation", "Confusion", "Remission only"], "a": 0, "exp": "A change of debtor may effect novation when the creditor accepts the new debtor and releases the original debtor."},
+{"topic": "Law on Obligations", "q": "A creditor and debtor become the same person with respect to the same obligation. What mode of extinguishment applies?", "opts": ["Compensation", "Confusion or merger", "Payment by cession", "Consignation"], "a": 1, "exp": "Confusion extinguishes an obligation when the characters of creditor and debtor are merged in the same person."},
+{"topic": "Law on Obligations", "q": "A mistakenly receives money from B even though B owes A nothing. Which quasi-contract may apply?", "opts": ["Negotiorum gestio", "Solutio indebiti", "Commodatum", "Antichresis"], "a": 1, "exp": "Solutio indebiti arises when something is received without a right to demand it and it was unduly delivered through mistake."},
+{"topic": "Law on Obligations", "q": "Without authority, A voluntarily manages B’s neglected property to prevent damage. Which quasi-contract may arise?", "opts": ["Solutio indebiti", "Negotiorum gestio", "Dation in payment", "Pledge"], "a": 1, "exp": "Negotiorum gestio arises when a person voluntarily takes charge of another’s abandoned or neglected business or property without authority."},
+{"topic": "Law on Contracts", "q": "A contract has consent, object, and cause, but one party is legally incapable of giving consent. The contract is generally:", "opts": ["Void", "Voidable", "Rescissible", "Unenforceable"], "a": 1, "exp": "Under Art. 1390, contracts where one party is incapable of giving consent are voidable."},
+{"topic": "Law on Contracts", "q": "A contract is entered into because one party intentionally makes a serious misrepresentation that induces the other to consent. This is:", "opts": ["Incidental fraud only", "Causal fraud, which may make the contract voidable", "Absolute simulation", "Lesion"], "a": 1, "exp": "Dolo causante or causal fraud induces consent and is a ground for annulment; incidental fraud generally gives rise only to damages."},
+{"topic": "Law on Contracts", "q": "The parties execute a deed of sale but intend that it produce no legal effect at all. This is:", "opts": ["Relative simulation", "Absolute simulation", "Mistake", "Undue influence"], "a": 1, "exp": "Absolute simulation exists when the parties do not intend to be bound; the contract is void under Arts. 1345–1346."},
+{"topic": "Law on Contracts", "q": "A and B execute a deed of sale to conceal their actual agreement of donation. This is:", "opts": ["Absolute simulation", "Relative simulation", "Violence", "Rescission"], "a": 1, "exp": "In relative simulation, the parties conceal their true agreement. The real agreement may bind them if lawful and not prejudicial to third persons."},
+{"topic": "Law on Contracts", "q": "An executory oral agreement for the sale of land is sued upon. The buyer has not paid or partly performed, and the seller invokes the Statute of Frauds. The agreement is generally:", "opts": ["Void", "Unenforceable unless ratified", "Voidable", "Rescissible"], "a": 1, "exp": "An executory sale of real property generally falls within Art. 1403(2), unless ratified by acceptance of benefits or failure to object to oral evidence."},
+{"topic": "Law on Contracts", "q": "A party allows oral evidence of a contract covered by the Statute of Frauds to be presented without objection. What is the effect?", "opts": ["The contract remains unenforceable forever.", "The contract is deemed ratified for Statute of Frauds purposes.", "The contract becomes void.", "The contract is automatically rescinded."], "a": 1, "exp": "Art. 1405 recognizes ratification by failure to object to presentation of oral evidence or by acceptance of benefits."},
+{"topic": "Law on Contracts", "q": "A contract is entered into by a representative in the name of another but without authority. The principal does not ratify it. It is generally:", "opts": ["Voidable", "Unenforceable against the principal", "Rescissible", "Automatically binding"], "a": 1, "exp": "Under Art. 1317, a contract entered into in another’s name without authority is unenforceable unless ratified."},
+{"topic": "Law on Contracts", "q": "A contract has an illegal cause. Its status is generally:", "opts": ["Void from the beginning", "Voidable", "Rescissible", "Valid until annulled"], "a": 0, "exp": "Contracts with cause, object, or purpose contrary to law, morals, good customs, public order, or public policy are void under Art. 1409."},
+{"topic": "Law on Contracts", "q": "A signs because of a serious and well-grounded fear of an imminent and grave evil upon their person or property. The consent is vitiated by:", "opts": ["Mistake", "Intimidation", "Simulation", "Lesion"], "a": 1, "exp": "Intimidation vitiates consent when the statutory elements of serious and well-grounded fear are present."},
+{"topic": "Law on Contracts", "q": "What is the general prescriptive period for an action to annul a voidable contract?", "opts": ["One year", "Two years", "Four years", "Ten years"], "a": 2, "exp": "The action for annulment generally prescribes in four years under Art. 1391, with the starting point depending on the ground."},
+{"topic": "Law on Contracts", "q": "The parties’ written instrument fails to express their true agreement because of mutual mistake. What remedy may be appropriate?", "opts": ["Reformation of instrument", "Rescission in every case", "Declaration of nullity", "Consignation"], "a": 0, "exp": "Reformation corrects an instrument that fails to express the parties’ true intention when the requisites under Arts. 1359 onward are met."},
+{"topic": "Law on Contracts", "q": "A contract is validly perfected, but one party suffers lesion. Is lesion alone generally a ground for rescission?", "opts": ["Yes, whenever the loss exceeds one-fourth.", "No, except in cases specifically provided by law.", "Yes, if the party demands it.", "No, because rescission is never available."], "a": 1, "exp": "Lesion generally does not invalidate a contract except in cases provided by law, such as specified transactions involving guardians or representatives of absentees."},
+{"topic": "Law on Contracts", "q": "A void contract is later confirmed by the parties. What is the effect?", "opts": ["It is validated by ratification.", "It remains void and cannot be ratified.", "It becomes voidable.", "It becomes merely unenforceable."], "a": 1, "exp": "Void or inexistent contracts cannot be ratified under Art. 1409."},
+{"topic": "Law on Contracts", "q": "A party signs because of a mistake about the substance of the object or a principal condition that moved the party to contract. The contract may be:", "opts": ["Voidable", "Automatically void", "Rescissible only", "Valid in all cases"], "a": 0, "exp": "A substantial mistake may vitiate consent and make the contract voidable under Arts. 1331 and 1390."},
+{"topic": "Law on Sales", "q": "A and B agree on the object and price of a specific watch. Delivery is scheduled next week. When is the sale perfected?", "opts": ["Upon delivery", "Upon payment", "Upon meeting of minds on object and price", "Upon notarization"], "a": 2, "exp": "A sale is perfected by consent on the object and price; delivery is generally needed to transfer ownership."},
+{"topic": "Law on Sales", "q": "A sale of a specific, determinate thing is perfected. Before delivery, the thing is lost without the seller’s fault. Under the general risk rule for determinate things, who bears the loss?", "opts": ["Seller in all cases until delivery", "Buyer from perfection, subject to the Civil Code’s rules and exceptions", "Insurer in every case", "Buyer only after full payment"], "a": 1, "exp": "Art. 1480 applies the rules on risk of loss to the buyer from perfection for determinate things, subject to relevant provisions and exceptions."},
+{"topic": "Law on Sales", "q": "A seller promises to deliver 100 sacks of rice from a larger stock, but none have been segregated or appropriated. Before appropriation, some of the seller’s stock is lost. Who generally bears the risk?", "opts": ["Buyer automatically from perfection", "Seller, because generic goods have not been appropriated to the contract", "Buyer because the price was fixed", "Neither party"], "a": 1, "exp": "For generic goods, risk generally does not pass merely by perfection; appropriation and delivery rules matter."},
+{"topic": "Law on Sales", "q": "A buyer pays earnest money upon agreement to buy a specific motorcycle. What is the general legal effect of earnest money?", "opts": ["It is part of the price and proof of perfection of the sale.", "It is always a penalty.", "It creates only an option contract.", "It is never credited to the price."], "a": 0, "exp": "Under Art. 1482, earnest money is considered part of the price and proof of the perfection of the contract of sale."},
+{"topic": "Law on Sales", "q": "A buyer is deprived by final judgment of the thing purchased because of a superior right that existed before the sale. Which warranty is implicated?", "opts": ["Hidden defects", "Warranty against eviction", "Warranty of fitness", "Warranty of title in lease"], "a": 1, "exp": "Eviction involves deprivation by final judgment due to a right prior to the sale or an act imputable to the seller."},
+{"topic": "Law on Sales", "q": "A machine has a hidden defect existing at the time of sale that makes it unfit for its intended use. What remedies may generally be available to the buyer?", "opts": ["Redhibitory action or estimatory action, subject to law", "Criminal prosecution only", "Automatic replacement in every case", "No remedy after delivery"], "a": 0, "exp": "The warranty against hidden defects generally allows rescission (redhibitory) or reduction of price (estimatory), subject to statutory requirements and prescription."},
+{"topic": "Law on Sales", "q": "The same immovable property is sold to two buyers. The first buyer registers in good faith; the second buyer took possession earlier but knew of the first sale. Who generally has the better right?", "opts": ["First buyer, because registration in good faith prevails", "Second buyer, because possession always prevails", "Seller, because two deeds exist", "Neither; both sales are void"], "a": 0, "exp": "Under Art. 1544, registration in good faith is the primary criterion for double sales of immovables; possession applies if there is no qualifying registration."},
+{"topic": "Law on Sales", "q": "A seller stipulates that ownership of the goods will remain with the seller until the buyer fully pays the price, although possession is delivered. This is:", "opts": ["Sale on approval", "Reservation of ownership", "Consignment in every case", "Pledge"], "a": 1, "exp": "A reservation-of-title clause delays transfer of ownership until the stipulated condition, usually full payment, is met."},
+{"topic": "Law on Sales", "q": "A residential buyer has paid at least two years of installments and defaults. Under the Maceda Law, what is a key protection?", "opts": ["No grace period is allowed.", "A grace period of one month for every year of installment payments and cash surrender value on cancellation, subject to statutory conditions.", "The buyer automatically owns the property.", "The seller may cancel without notice."], "a": 1, "exp": "RA 6552 provides a grace period of one month per year of installment payments and a cash surrender value for qualifying buyers, subject to statutory cancellation procedures."},
+{"topic": "Law on Sales", "q": "A seller of personal property on installments forecloses the chattel mortgage constituted on the thing sold. Under the Recto Law, what is the effect?", "opts": ["The seller may still sue for any deficiency.", "The seller has no further action to recover an unpaid balance after foreclosure.", "The seller may recover the price twice.", "The buyer automatically becomes mortgagee."], "a": 1, "exp": "Under Art. 1484, foreclosure of the chattel mortgage bars further action against the purchaser to recover any unpaid balance."},
+{"topic": "Law on Sales", "q": "A sale of a specific thing is perfected, but delivery has not occurred. What right does the buyer generally acquire?", "opts": ["Ownership immediately in all cases", "A personal right to demand delivery", "No enforceable right", "Ownership only upon registration"], "a": 1, "exp": "Perfection creates reciprocal obligations. Ownership is generally transferred by delivery, actual or constructive."},
+{"topic": "Law on Sales", "q": "A sells a car belonging to another without authority. Which statement is generally correct?", "opts": ["The buyer automatically becomes owner upon payment.", "The seller generally cannot transfer a better title than the seller has, subject to recognized exceptions.", "The sale is always a criminal offense.", "The buyer has no remedy against the seller."], "a": 1, "exp": "A seller generally cannot transfer ownership not held, subject to exceptions such as authority, estoppel, and statutory rules; the seller may incur contractual liability."},
+{"topic": "Law on Sales", "q": "A contract gives the seller the right to repurchase the property within a stipulated period. This is a:", "opts": ["Pacto de retro sale", "Mortgage by definition", "Contract of antichresis", "Lease with option in all cases"], "a": 0, "exp": "A pacto de retro sale reserves to the vendor a right to repurchase within the period agreed, subject to Civil Code limits."},
+{"topic": "Law on Sales", "q": "A buyer promptly examines delivered goods and notifies the seller that they are rejected because they do not conform to the contract. This is:", "opts": ["Acceptance", "Rejection", "Novation", "Confusion"], "a": 1, "exp": "A buyer may reject nonconforming goods if rejection is timely and communicated under the applicable rules."},
+{"topic": "Law on Sales", "q": "A buyer purchases a parcel of land by area, and the actual area is less than stated. Which statement is most accurate?", "opts": ["The buyer always gets the exact stated area without adjustment.", "The buyer’s remedy depends on whether the sale was by unit price or for a lump sum, and on statutory thresholds and options.", "The sale is automatically void.", "The seller may always retain the full price without remedy."], "a": 1, "exp": "Arts. 1539–1542 distinguish sales by unit of measure from lump-sum sales and provide remedies depending on the shortage or excess."},
+{"topic": "Credit Transactions", "q": "A mortgage clause provides that on default the creditor automatically becomes owner of the mortgaged land. The clause is:", "opts": ["Valid if notarized", "Void as pactum commissorium", "Valid if the debt is overdue", "Voidable only"], "a": 1, "exp": "Art. 2088 prohibits pactum commissorium: the creditor cannot automatically appropriate the pledged or mortgaged property."},
+{"topic": "Credit Transactions", "q": "For a Civil Code pledge to be constituted, possession of the movable must generally be delivered to:", "opts": ["The debtor only", "The creditor or an agreed third person", "The Register of Deeds", "The sheriff"], "a": 1, "exp": "A pledge requires delivery of possession to the creditor or a third person by common agreement, subject to the Code."},
+{"topic": "Credit Transactions", "q": "The principal debt secured by a pledge is extinguished. What generally happens to the pledge?", "opts": ["It continues independently forever.", "It is extinguished as an accessory obligation.", "It becomes a mortgage.", "Ownership transfers to the creditor."], "a": 1, "exp": "A pledge is accessory and generally follows the principal obligation."},
+{"topic": "Credit Transactions", "q": "In antichresis, how must the creditor apply the fruits received from the property?", "opts": ["First to principal in every case", "To interest due, if any, and thereafter to principal", "Only to expenses", "The creditor may keep all fruits without accounting"], "a": 1, "exp": "Under Art. 2132, fruits are applied to interest due and then to principal, unless otherwise agreed within legal limits."},
+{"topic": "Credit Transactions", "q": "A guarantor undertakes to fulfill the debtor’s obligation if the debtor fails. Guaranty is generally:", "opts": ["Principal and solidary", "Subsidiary and accessory", "A transfer of ownership", "A contract of sale"], "a": 1, "exp": "Guaranty is accessory and generally subsidiary; the guarantor may invoke excussion unless waived or an exception applies."},
+{"topic": "Credit Transactions", "q": "A surety binds himself solidarily with the principal debtor. May the creditor generally proceed directly against the surety upon maturity?", "opts": ["No, excussion always applies.", "Yes, because the surety’s liability is solidary.", "Only after exhausting all collateral.", "Only after judgment against the principal debtor."], "a": 1, "exp": "A surety is generally primarily liable as a solidary debtor and does not enjoy the guarantor’s benefit of excussion."},
+{"topic": "Credit Transactions", "q": "A loan for consumption transfers ownership of money to the borrower. What must the borrower return?", "opts": ["The identical bills received", "An equivalent amount of the same kind and quality", "The fruits only", "Nothing if the loan was gratuitous"], "a": 1, "exp": "Mutuum transfers ownership of money or consumables; the borrower returns an equivalent amount or quantity."},
+{"topic": "Credit Transactions", "q": "Commodatum is generally:", "opts": ["A loan for consumption", "A gratuitous loan for use of a non-consumable thing, requiring return of the same thing", "A transfer of ownership", "A security contract"], "a": 1, "exp": "Commodatum is essentially gratuitous and involves use of a non-consumable thing, with the same thing returned."},
+{"topic": "Credit Transactions", "q": "A mortgage is constituted over land to secure a debt. Does the mortgagee become owner upon constitution?", "opts": ["Yes, immediately", "No; mortgage creates a security right, not ownership", "Yes, if registered", "Only if the debt exceeds the land value"], "a": 1, "exp": "A mortgage creates a real security right. Ownership is not transferred merely by constitution or registration of the mortgage."},
+{"topic": "Credit Transactions", "q": "A debtor tenders full payment, but the creditor unjustifiably refuses. What should the debtor generally do to obtain release?", "opts": ["Simply keep the money", "Make a valid tender and consignation in accordance with law", "Destroy the evidence of debt", "Transfer the debt to a third person"], "a": 1, "exp": "Tender alone generally does not extinguish the obligation; consignation, after compliance with legal requisites, may release the debtor."},
+{"topic": "Credit Transactions", "q": "A debtor transfers property to the creditor in satisfaction of a monetary debt, and the creditor accepts it. This is:", "opts": ["Dation in payment", "Novation by substitution of debtor", "Pledge", "Confusion"], "a": 0, "exp": "Dacion en pago is the alienation of property to the creditor in satisfaction of a monetary debt."},
+{"topic": "Credit Transactions", "q": "Under the Personal Property Security Act, a security interest may generally be perfected by:", "opts": ["Registration, possession, or control where applicable", "Notarization alone in every case", "Oral agreement only", "Court judgment only"], "a": 0, "exp": "RA 11057 provides for perfection through registration, possession, or control depending on the collateral and statutory requirements."},
+{"topic": "Credit Transactions", "q": "A debtor grants a security interest over equipment but keeps possession. The applicable modern Philippine statute governing security interests in personal property is:", "opts": ["RA 6552", "RA 11057", "RA 11232", "RA 9520"], "a": 1, "exp": "RA 11057 is the Personal Property Security Act, which governs security interests in personal property."},
+{"topic": "Partnership", "q": "Two or more persons agree to contribute money, property, or industry to a common fund with intent to divide profits. What is formed?", "opts": ["Agency", "Partnership", "Co-ownership necessarily", "Corporation automatically"], "a": 1, "exp": "This is the statutory definition of partnership under Civil Code Art. 1767."},
+{"topic": "Partnership", "q": "An industrial partner wishes to engage in business for himself. What is the general rule?", "opts": ["Always permitted", "Not permitted unless expressly allowed by the partnership", "Permitted if no profit is earned", "Permitted only with court approval"], "a": 1, "exp": "Under Art. 1789, an industrial partner cannot engage in business for himself unless the partnership expressly permits it."},
+{"topic": "Partnership", "q": "A partner assigns the entire partnership interest to a third person without the other partners’ consent. What does the assignee generally acquire?", "opts": ["Automatic partner status and management rights", "The assignor’s economic rights, but not automatic partner status or management rights", "Ownership of specific partnership assets", "Power to dissolve the partnership immediately"], "a": 1, "exp": "Under Art. 1813, assignment does not by itself dissolve the partnership or entitle the assignee to interfere in management."},
+{"topic": "Partnership", "q": "A partner acts in the usual course of partnership business with a third person who has no knowledge of any restriction on the partner’s authority. The partnership is generally:", "opts": ["Not bound unless all partners signed", "Bound, subject to the statutory rules on partner authority", "Bound only after SEC approval", "Bound only if the partner is managing partner"], "a": 1, "exp": "Under Art. 1818, each partner is an agent for partnership business; acts apparently carrying on the usual business generally bind the partnership."},
+{"topic": "Partnership", "q": "A partner commits a wrongful act in the ordinary course of partnership business. Who may be liable to the injured third person?", "opts": ["Only the individual partner in every case", "The partnership, with partners’ liability governed by the Civil Code", "Only the managing partner", "No one if the act was negligent"], "a": 1, "exp": "Arts. 1822–1824 provide for partnership liability for wrongful acts or omissions in the ordinary course or with authority."},
+{"topic": "Partnership", "q": "Under Art. 1816, partners are generally liable for partnership contractual obligations:", "opts": ["Only to the extent of their capital contributions", "Pro rata with all their property after partnership assets are exhausted, subject to the Code", "Only if they personally signed the contract", "Only if they are industrial partners"], "a": 1, "exp": "Partners are generally liable pro rata with separate property after partnership assets are exhausted, subject to statutory qualifications."},
+{"topic": "Partnership", "q": "A new partner is admitted to an existing partnership. For obligations incurred before admission, the new partner is generally liable:", "opts": ["Without limitation from personal assets", "Only out of partnership property, unless otherwise stipulated", "Not even from partnership property", "Only if every creditor consents"], "a": 1, "exp": "Art. 1826 limits an incoming partner’s liability for prior obligations to partnership property, unless otherwise stipulated."},
+{"topic": "Partnership", "q": "A partner wrongfully dissolves a partnership before the agreed term. The other partners may generally claim:", "opts": ["No remedy because dissolution is always unrestricted", "Damages for breach and appropriate winding-up rights", "Automatic criminal penalties", "Immediate seizure without legal process"], "a": 1, "exp": "Wrongful dissolution may give rise to damages and affects partners’ rights in winding up under Arts. 1837 onward."},
+{"topic": "Partnership", "q": "After dissolution, does the partnership immediately cease to exist for all purposes?", "opts": ["Yes, instantly", "No; it continues until winding up is completed", "No; it automatically becomes a corporation", "Only if a court says so"], "a": 1, "exp": "Dissolution changes the partners’ relation, but the partnership continues for purposes of winding up until termination."},
+{"topic": "Partnership", "q": "A person knowingly allows others to represent that person as a partner, and a third party extends credit in reliance on the representation. The person may be liable under:", "opts": ["Partnership by estoppel", "Novation", "Agency by necessity", "Co-ownership"], "a": 0, "exp": "A person who represents himself or consents to being represented as a partner may be liable to third persons who rely on the representation."},
+{"topic": "Partnership", "q": "A limited partner participates in control of the business. A possible consequence is:", "opts": ["No consequence under any circumstance", "Liability as a general partner to persons who transact with the partnership with actual knowledge of the participation", "Automatic dissolution", "Loss of all rights to profits"], "a": 1, "exp": "Art. 1848 may impose general-partner liability on a limited partner who takes part in control, as to persons with actual knowledge."},
+{"topic": "Partnership", "q": "A partner receives and misapplies partnership money. The partner is generally:", "opts": ["Not accountable if received personally", "Accountable to the partnership for the money and resulting damage", "Entitled to retain it as compensation", "Automatically immune if the partnership is profitable"], "a": 1, "exp": "Partners must account for partnership property and benefits and are liable for misapplication."},
+{"topic": "Partnership", "q": "A partnership is formed for a particular undertaking. Upon completion of that undertaking, the partnership may be dissolved because:", "opts": ["A partner has died only", "The specific undertaking has been terminated", "The partnership earned a profit", "A creditor requested an accounting"], "a": 1, "exp": "A partnership formed for a particular undertaking is dissolved by termination of that undertaking under Art. 1830."},
+{"topic": "Corporation", "q": "When does a corporation generally acquire juridical personality under the Revised Corporation Code?", "opts": ["Upon signing the articles", "Upon issuance of the SEC certificate of incorporation", "Upon opening a bank account", "Upon election of officers"], "a": 1, "exp": "Under the RCC, corporate existence begins upon issuance of the certificate of incorporation by the SEC."},
+{"topic": "Corporation", "q": "The Revised Corporation Code makes perpetual existence the default. This is an example of:", "opts": ["Limited liability", "Perpetual succession", "Ultra vires", "Piercing the veil"], "a": 1, "exp": "Under the RCC, a corporation has perpetual existence unless its articles provide otherwise."},
+{"topic": "Corporation", "q": "Who generally exercises corporate powers and conducts corporate business?", "opts": ["Individual stockholders directly", "The board of directors or trustees, subject to law", "The corporate secretary alone", "The external auditor"], "a": 1, "exp": "Corporate powers are exercised and business conducted by the board, subject to the RCC, articles, and bylaws."},
+{"topic": "Corporation", "q": "A director has a personal interest in a contract with the corporation. Which is a key statutory requirement for a valid self-dealing contract?", "opts": ["No disclosure is ever required.", "The contract must satisfy statutory conditions, including fairness and applicable quorum, vote, and approval requirements.", "The director’s ownership must exceed 50%.", "Only the SEC may approve it."], "a": 1, "exp": "RCC Sec. 31 sets conditions for validity of contracts between a corporation and its directors, trustees, or officers."},
+{"topic": "Corporation", "q": "A director knowingly assents to patently unlawful acts or is guilty of gross negligence or bad faith in directing corporate affairs. The director may be:", "opts": ["Absolutely immune", "Jointly and severally liable for damages under the RCC", "Liable only for nominal damages", "Liable only if stockholders unanimously approve"], "a": 1, "exp": "RCC Sec. 30 imposes joint and several liability in specified circumstances involving unlawful acts, gross negligence, or bad faith."},
+{"topic": "Corporation", "q": "A stock corporation declares a stock dividend. What approval is generally required?", "opts": ["Board approval alone", "Approval by stockholders representing at least two-thirds of outstanding capital stock, in addition to board action", "Unanimous creditor approval", "SEC approval alone"], "a": 1, "exp": "RCC Sec. 42 requires stockholder approval representing at least two-thirds of outstanding capital stock for stock dividends."},
+{"topic": "Corporation", "q": "For a share transfer to bind the corporation and third persons, what is generally required under the RCC?", "opts": ["Oral notice to the president", "Delivery of the certificate duly indorsed and recording in the corporate books", "Registration with the Register of Deeds", "Approval of all creditors"], "a": 1, "exp": "RCC Sec. 62 requires delivery of the certificate duly indorsed and recording in the corporation’s books, subject to applicable rules."},
+{"topic": "Corporation", "q": "Shares issued for consideration less than par or issued value may constitute:", "opts": ["Watered stock", "Treasury stock", "Preferred stock", "No-par stock automatically"], "a": 0, "exp": "Watered stock involves shares issued for less than par or issued value or for inadequate consideration, subject to statutory liability."},
+{"topic": "Corporation", "q": "A stockholder fails to pay a subscription when due after proper call. The shares may become:", "opts": ["Treasury shares automatically", "Delinquent shares subject to statutory sale procedure", "Void shares", "Nonvoting shares automatically"], "a": 1, "exp": "Unpaid subscriptions may become delinquent and be sold at public auction under the RCC procedure."},
+{"topic": "Corporation", "q": "A stockholder requests inspection of corporate books for a proper purpose and complies with statutory requirements. The corporation unjustifiably refuses. What may be available?", "opts": ["No remedy exists.", "An action to enforce inspection rights and statutory remedies or penalties where applicable.", "Automatic dissolution of the corporation", "Automatic election as director"], "a": 1, "exp": "The RCC recognizes stockholder inspection rights subject to proper purpose and limitations; unjustified refusal may trigger remedies."},
+{"topic": "Corporation", "q": "A stockholder dissents from certain fundamental corporate actions and complies with statutory requirements. Which right may be exercised?", "opts": ["Preemptive right", "Appraisal right", "Management right", "Derivative right automatically"], "a": 1, "exp": "The appraisal right permits a dissenting stockholder in specified cases to demand payment of the fair value of shares."},
+{"topic": "Corporation", "q": "A preemptive right generally gives a stockholder the right to:", "opts": ["Manage daily operations", "Subscribe to new issues or dispositions of shares in proportion to existing holdings, subject to exceptions", "Demand automatic dividends", "Veto every board resolution"], "a": 1, "exp": "RCC Sec. 38 recognizes preemptive rights, subject to exceptions in the Code or articles."},
+{"topic": "Corporation", "q": "A stockholder brings an action in the corporation’s name to redress a wrong to the corporation after the corporation fails to act. This is generally a:", "opts": ["Derivative suit", "Appraisal action", "Petition for insolvency", "Direct action for personal injury"], "a": 0, "exp": "A derivative suit is brought by a stockholder on behalf of the corporation to redress an injury to the corporation, subject to procedural requisites."},
+{"topic": "Corporation", "q": "A corporation engages in an act beyond the powers conferred by law or its articles. The act may be characterized as:", "opts": ["Ultra vires", "Intra vires", "A stock dividend", "A merger"], "a": 0, "exp": "Ultra vires acts are beyond corporate powers; their effects depend on the nature of the act and applicable law."},
+{"topic": "Corporation", "q": "A corporation has only one stockholder who is a natural person and meets the statutory requirements. It may be organized as a:", "opts": ["General partnership", "One Person Corporation", "Limited partnership", "Cooperative"], "a": 1, "exp": "The RCC recognizes a One Person Corporation, subject to statutory qualifications and exclusions."},
+{"topic": "Cooperatives", "q": "Under the Philippine Cooperative Code, what is the general minimum number of natural-person organizers for a primary cooperative?", "opts": ["5", "10", "15", "20"], "a": 2, "exp": "RA 9520 generally requires at least 15 natural persons to organize a primary cooperative."},
+{"topic": "Cooperatives", "q": "A cooperative is primarily organized to provide goods and services to its members. Its fundamental character is:", "opts": ["A profit-maximizing corporation for outside investors", "A member-owned and member-controlled autonomous association", "A government agency", "A charitable trust only"], "a": 1, "exp": "A cooperative is an autonomous and duly registered association of persons with common bond of interest who voluntarily join to meet common needs through a jointly owned and democratically controlled enterprise."},
+{"topic": "Cooperatives", "q": "In a primary cooperative, the general rule for voting is:", "opts": ["One share, one vote", "One member, one vote", "Votes proportional to capital in all cases", "Only founding members may vote"], "a": 1, "exp": "The general rule is one member, one vote, subject to statutory exceptions for certain cooperative types."},
+{"topic": "Cooperatives", "q": "The general assembly of a cooperative is generally composed of:", "opts": ["All creditors", "Members entitled to vote under the Code and bylaws", "Only the board of directors", "Only paid employees"], "a": 1, "exp": "The general assembly is the highest policy-making body, composed of members entitled to vote."},
+{"topic": "Cooperatives", "q": "Which body generally exercises the powers of the general assembly when it is not in session, subject to law and bylaws?", "opts": ["Board of directors", "External auditor", "CDA examiner", "Creditors’ committee"], "a": 0, "exp": "The board of directors is generally responsible for the direction and management of the affairs of the cooperative between general assembly meetings."},
+{"topic": "Cooperatives", "q": "A cooperative’s net surplus is distributed entirely as dividends to members. Is this always permitted?", "opts": ["Yes, all net surplus must be distributed as dividends.", "No, statutory allocations to reserve, education and training, community development, and optional funds must first be considered.", "Yes, if the board approves.", "No, cooperatives cannot distribute any amount to members."], "a": 1, "exp": "RA 9520 requires allocations from net surplus to statutory funds before the balance may be distributed or allocated under the Code and bylaws."},
+{"topic": "Cooperatives", "q": "What is the general minimum allocation to the reserve fund under RA 9520?", "opts": ["At least 1% of net surplus", "At least 5% of net surplus", "At least 10% of net surplus", "At least 25% of gross revenue"], "a": 2, "exp": "The Code generally requires at least 10% of net surplus to be allocated to the reserve fund, subject to statutory rules."},
+{"topic": "Cooperatives", "q": "What is the general minimum allocation to the community development fund under RA 9520?", "opts": ["At least 1% of net surplus", "At least 3% of net surplus", "At least 10% of net surplus", "At least 20% of gross revenue"], "a": 1, "exp": "The community development fund generally receives at least 3% of net surplus."},
+{"topic": "Cooperatives", "q": "What is the general minimum allocation to the education and training fund?", "opts": ["At least 1% of net surplus", "At least 3% of net surplus", "At least 5% of net surplus", "At least 10% of gross revenue"], "a": 1, "exp": "The education and training fund generally receives at least 3% of net surplus."},
+{"topic": "Cooperatives", "q": "A member wants to transfer membership to a nonmember without complying with the cooperative’s rules. Which is most accurate?", "opts": ["Membership is freely transferable like ordinary shares.", "Membership is generally personal and not freely transferable, subject to the Code and bylaws.", "The transfer is automatic upon payment.", "The board has no role in membership matters."], "a": 1, "exp": "Cooperative membership is generally personal and subject to qualifications and approval under the Code and bylaws; it is not freely transferable like ordinary stock."},
+{"topic": "Cooperatives", "q": "Which agency is principally responsible for registration and regulation of cooperatives in the Philippines?", "opts": ["SEC", "CDA", "BSP for all cooperatives", "DTI"], "a": 1, "exp": "The Cooperative Development Authority (CDA) is the principal government agency for cooperative registration, regulation, and development."},
+{"topic": "Cooperatives", "q": "A cooperative’s reserve fund is generally:", "opts": ["Divisible among members every year", "Indivisible during the life of the cooperative, subject to the Code", "The personal property of directors", "Available only for dividends"], "a": 1, "exp": "The reserve fund is generally indivisible during the existence of the cooperative, subject to the statutory rules on its use and distribution upon dissolution."},
+{"topic": "Cooperatives", "q": "A member is expelled without being given the process required by law and the bylaws. What principle is implicated?", "opts": ["Due process in membership discipline", "Pactum commissorium", "Preemptive right", "Ultra vires doctrine"], "a": 0, "exp": "Cooperative disciplinary action must comply with due process and the cooperative’s bylaws and the Cooperative Code."},
+{"topic": "Cooperatives", "q": "A cooperative is dissolved and its assets are insufficient to pay all liabilities. What is the proper general approach?", "opts": ["Distribute all assets to members first.", "Apply assets to liabilities and winding-up expenses according to statutory priorities.", "Pay only directors.", "Ignore creditor claims because cooperatives are member-owned."], "a": 1, "exp": "Upon dissolution, assets are applied to liabilities and winding-up expenses in accordance with the Cooperative Code before any residual distribution."},
+{"topic": "Cooperatives", "q": "A cooperative’s articles and bylaws may provide internal rules, but they conflict with a mandatory provision of RA 9520. Which prevails?", "opts": ["The bylaws", "The articles", "The mandatory statutory provision", "The board’s latest resolution"], "a": 2, "exp": "Articles and bylaws must conform to the Cooperative Code; mandatory statutory provisions prevail over inconsistent internal rules."}
+];
+</script>
+
+<script>
+function bootExam(){
+try {
+const $=id=>document.getElementById(id);
+const showStartupError=(message)=>{const n=document.getElementById('notice');if(n){n.hidden=false;n.textContent=message;}else{const intro=document.getElementById('intro');if(intro){const p=document.createElement('p');p.className='notice';p.textContent=message;intro.prepend(p);}}};
+
+if(typeof QUESTIONS==='undefined'||!Array.isArray(QUESTIONS)||QUESTIONS.length===0){
+ showStartupError('Question data could not be loaded. Please reopen this exam file.');$('start').disabled=true;return;
+}
+
+const KEY='cpale_law_mock_100_v1';
+let answers=Array(QUESTIONS.length).fill(null), idx=0, submitted=false, showReview=true;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&Array.isArray(saved.answers)&&saved.answers.length===QUESTIONS.length){answers=saved.answers.map(v=>(Number.isInteger(v)&&v>=0&&v<4)?v:null);idx=Math.min(Math.max(saved.idx||0,0),QUESTIONS.length-1);submitted=!!saved.submitted;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({answers,idx,submitted}));}catch(e){}}
+function count(){return answers.filter(x=>x!==null).length}
+
+// ---- In-page confirmation dialog (does not rely on window.confirm) ----
+const dlg=$('dialog');let dlgResolve=null,dlgReturnFocus=null;
+function askConfirm(title,message,okText){
+ return new Promise(resolve=>{
+  if(dlgResolve)dlgResolve(false);
+  dlgResolve=resolve;dlgReturnFocus=document.activeElement;
+  $('dialogTitle').textContent=title;$('dialogMsg').textContent=message;$('dialogOk').textContent=okText||'OK';
+  dlg.hidden=false;$('dialogOk').focus();
+ });
+}
+function closeDialog(result){
+ if(dlg.hidden)return;dlg.hidden=true;
+ const r=dlgResolve;dlgResolve=null;
+ if(dlgReturnFocus&&typeof dlgReturnFocus.focus==='function'){try{dlgReturnFocus.focus({preventScroll:true})}catch(e){}}
+ if(r)r(result);
+}
+$('dialogOk').onclick=()=>closeDialog(true);
+$('dialogCancel').onclick=()=>closeDialog(false);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDialog(false)});
+document.addEventListener('keydown',e=>{if(!dlg.hidden&&e.key==='Escape'){e.preventDefault();closeDialog(false)}});
+
+function render(){
+ if(submitted){showResult();return}
+ $('intro').style.display='none';$('exam').style.display='block';$('result').style.display='none';
+ const q=QUESTIONS[idx];$('topic').textContent=q.topic;$('counter').textContent=`Question ${idx+1} of ${QUESTIONS.length}`;
+ $('bar').style.width=((idx+1)/QUESTIONS.length*100)+'%';$('question').textContent=q.q;
+ $('choices').innerHTML='';
+ q.opts.forEach((opt,i)=>{const b=document.createElement('button');b.className='choice'+(answers[idx]===i?' selected':'');b.type='button';b.setAttribute('aria-pressed',answers[idx]===i?'true':'false');
+ const l=document.createElement('span');l.className='letter';l.textContent='ABCD'[i];const t=document.createElement('span');t.textContent=opt;b.append(l,t);b.onclick=()=>{answers[idx]=i;save();render()};$('choices').append(b)});
+ $('prev').disabled=idx===0;$('next').textContent=idx===QUESTIONS.length-1?'Review answers':'Next';$('answered').textContent=`${count()} of ${QUESTIONS.length} answered`;
+ const g=$('grid');g.innerHTML='';QUESTIONS.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.className='jump'+(answers[i]!==null?' done':'')+(i===idx?' current':'');b.textContent=i+1;b.title=`Question ${i+1}`;b.onclick=()=>{idx=i;save();render()};g.append(b)});
+}
+
+function showResult(){
+ $('intro').style.display='none';$('exam').style.display='none';$('result').style.display='block';
+ const correct=answers.reduce((n,a,i)=>n+(a===QUESTIONS[i].a?1:0),0);
+ $('score').textContent=`${correct} / ${QUESTIONS.length} (${(correct/QUESTIONS.length*100).toFixed(1)}%)`;
+ $('summary').textContent=`You answered ${count()} questions. ${QUESTIONS.length-count()} were left blank.`;
+ const r=$('reviews');r.innerHTML='';
+ QUESTIONS.forEach((q,i)=>{const d=document.createElement('div');d.className='review';const p=document.createElement('p');p.className='rquestion';p.textContent=`${i+1}. [${q.topic}] ${q.q}`;d.append(p);
+ const chosen=answers[i];const status=document.createElement('p');status.className=chosen===q.a?'correct':'wrong';status.textContent=chosen===null?'Not answered':(chosen===q.a?'Correct':'Incorrect');d.append(status);
+ const answer=document.createElement('p');answer.textContent=`Correct answer: ${'ABCD'[q.a]}. ${q.opts[q.a]}`;d.append(answer);
+ if(chosen!==null&&chosen!==q.a){const your=document.createElement('p');your.textContent=`Your answer: ${'ABCD'[chosen]}. ${q.opts[chosen]}`;d.append(your)}
+ const ex=document.createElement('p');ex.textContent='Explanation: '+q.exp;d.append(ex);r.append(d)});
+ r.style.display=showReview?'block':'none';$('reviewToggle').textContent=showReview?'Hide explanations':'Show explanations';
+}
+
+$('start').addEventListener('click',(event)=>{event.preventDefault();if(submitted){showResult()}else{render();window.scrollTo({top:0,behavior:'auto'});}});
+$('prev').onclick=()=>{idx=Math.max(0,idx-1);save();render()};
+$('next').onclick=()=>{if(idx===QUESTIONS.length-1){$('grid').scrollIntoView({behavior:'smooth',block:'center'})}else{idx++;save();render()}};
+
+$('reset').onclick=async()=>{
+ if(!await askConfirm('Clear all answers?','Clear all answers and restart this attempt?','Clear answers'))return;
+ answers=Array(QUESTIONS.length).fill(null);idx=0;submitted=false;save();render();
+};
+
+$('submit').onclick=async()=>{
+ const blank=QUESTIONS.length-count();
+ const msg=blank>0
+  ? `${blank} of ${QUESTIONS.length} question(s) are unanswered and will be scored as incorrect. Submit anyway? The answer key will be revealed.`
+  : 'All questions are answered. Submit your exam? The answer key will be revealed.';
+ if(!await askConfirm('Submit exam?',msg,'Submit exam'))return;
+ try{submitted=true;save();showResult();window.scrollTo({top:0,behavior:'smooth'});}
+ catch(e){showNotice('Submission error: '+e.message);}
+};
+
+$('reviewToggle').onclick=()=>{showReview=!showReview;showResult()};
+
+$('retake').onclick=async()=>{
+ if(!await askConfirm('Retake exam?','Start a new attempt? Your current answers and result will be cleared.','Start new attempt'))return;
+ answers=Array(QUESTIONS.length).fill(null);idx=0;submitted=false;save();
+ $('result').style.display='none';$('intro').style.display='block';window.scrollTo(0,0);
+};
+
+if(submitted)showResult();else if(count()>0){$('intro').style.display='none';render()}
+} catch(err) {
+ console.error('CPALE Law Mock Exam startup error:', err);
+ showStartupError('The exam could not start: '+(err && err.message ? err.message : 'unknown startup error')+'. Open the file in a full browser (Safari or Chrome), not the Files preview.');
+}
+}
+if(document.readyState==='loading'){
+ document.addEventListener('DOMContentLoaded',bootExam,{once:true});
+}else{
+ bootExam();
+}
+</script>
+</body></html>
